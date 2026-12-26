@@ -17,7 +17,7 @@ function loop(f){let l=performance.now(),on=true;const t=n=>{if(!on)return;const
 let _ac;const ac=()=>{_ac=_ac||new(window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();return _ac};
 function tone(f,d=.15,type='sine',v=.12,at=0){try{const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function drag(el,o){el.style.touchAction='none';el.addEventListener('pointerdown',e=>{if(o.down&&o.down(e)===false)return;try{el.setPointerCapture(e.pointerId)}catch(_){}const m=e=>o.move&&o.move(e),u=e=>{el.removeEventListener('pointermove',m);el.removeEventListener('pointerup',u);el.removeEventListener('pointercancel',u);o.up&&o.up(e)};el.addEventListener('pointermove',m);el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u)})}
-const at=(e,el)=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
+const at=(e,el)=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return Object.assign([x,y,r.width,r.height],{x,y})};
 /* run fn when a section scrolls into view */
 function seen(el,fn,o={threshold:.35}){const i=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(e.target);if(!o.repeat)i.unobserve(e.target)}}),{threshold:o.threshold||.35});(el.length!=null&&!el.tagName?[...el]:[el]).forEach(x=>i.observe(x))}
 const money=(n,c='$')=>c+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
